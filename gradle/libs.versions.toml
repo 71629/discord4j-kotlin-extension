@@ -1,5 +1,5 @@
 [versions]
-discord4j = "3.3.3"
+discord4j = "3.3.4"
 coroutines-reactor = "1.10.2"
 reactor-extensions = "1.2.4"
 
