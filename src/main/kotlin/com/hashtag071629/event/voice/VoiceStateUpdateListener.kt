@@ -15,9 +15,6 @@ public object VoiceStateUpdateListener : EventListener<VoiceStateUpdateEvent, Ev
             .filter { it.predicate(event) }
             .flatMap({ mono { it.handle(event) } }, maxConcurrency)
             .subscribe()
-
-        val matches = listeners.filter { it.predicate(event) }.map { suspend { it.handle(event) } }
-        Flux.fromIterable(matches).flatMap({ mono { it() } }, maxConcurrency).subscribe()
     }
 
     public fun GatewayDiscordClient.voiceStateUpdateListener(config: VoiceStateUpdateListener.() -> Unit) {
