@@ -25,6 +25,10 @@ public object VoiceStateUpdateListener : EventListener<VoiceStateUpdateEvent, Ev
         on(VoiceStateUpdateEvent::class.java) { mono { handle(it) } }.subscribe()
     }
 
+    public fun Definition<VoiceStateUpdateEvent>.onVoiceStateUpdate(block: suspend (VoiceStateUpdateEvent) -> Unit) {
+        action = block
+    }
+
     public fun Definition<VoiceStateUpdateEvent>.condition(block: (VoiceStateUpdateEvent) -> Boolean) {
         predicate = block
     }
